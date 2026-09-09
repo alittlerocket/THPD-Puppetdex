@@ -1,7 +1,9 @@
 import type Database from '@tauri-apps/plugin-sql';
 import { getDb } from '$lib/data/db';
 import { fetchPuppetDetail } from '$lib/data/puppetRepository';
+import { getTypeChart, type TypeChart } from '$lib/data/typeChartRepository';
 import { parseDrops, type DropEntry } from '$lib/utils/drops';
+import { defensiveMatchups, type MatchupGroup } from '$lib/utils/typeMatchups';
 import type {
 	PuppetRow,
 	StyleSibling,
@@ -38,6 +40,7 @@ export class PuppetDetailViewModel {
 	altForms = $state<AltFormRow[]>([]);
 	abilityInfo = $state<Record<string, string | null>>({});
 	itemCategories = $state<Record<string, string>>({});
+	typeChart = $state<TypeChart>({});
 	loading = $state(true);
 	error = $state<string | null>(null);
 	activeFormIndex = $state(-1);
@@ -70,6 +73,15 @@ export class PuppetDetailViewModel {
 		if (this.activeFormIndex === -1) return this.baseStatRanges;
 		const raw = this.altForms[this.activeFormIndex]?.stat_ranges;
 		return raw ? JSON.parse(raw) : {};
+	}
+
+	get matchups(): MatchupGroup[] {
+		if (!this.puppet) return [];
+		return defensiveMatchups(
+			this.typeChart,
+			this.puppet.type1,
+			this.puppet.type2,
+		);
 	}
 
 	get lowDrops(): DropEntry[] {
@@ -123,7 +135,10 @@ export class PuppetDetailViewModel {
 		this.activeFormIndex = -1;
 		this.spriteVariant = 'normal';
 		try {
-			const bundle = await fetchPuppetDetail(this.db, rowid);
+			const [bundle, typeChart] = await Promise.all([
+				fetchPuppetDetail(this.db, rowid),
+				getTypeChart(this.db),
+			]);
 			if (!bundle) {
 				this.error = 'Puppet not found';
 				return;
@@ -137,6 +152,7 @@ export class PuppetDetailViewModel {
 			this.altForms = bundle.altForms;
 			this.abilityInfo = bundle.abilityInfo;
 			this.itemCategories = bundle.itemCategories;
+			this.typeChart = typeChart;
 		} catch (e) {
 			this.error = String(e);
 		} finally {

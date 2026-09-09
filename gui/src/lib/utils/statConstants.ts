@@ -62,6 +62,12 @@ export const VARIANT_LABELS: Record<
 	wedding: 'Wedding',
 };
 
+export function statColorClass(value: number): string {
+	if (value >= 100) return 'stat-high';
+	if (value < 60) return 'stat-low';
+	return 'stat-mid';
+}
+
 export function statBarSegment(min: number, max: number, scaleMax: number) {
 	const leftPct = Math.min(100, (min / scaleMax) * 100);
 	const widthPct = Math.max(

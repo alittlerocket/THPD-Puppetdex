@@ -52,20 +52,6 @@ export async function fetchCalcPuppets(db: Database): Promise<CalcPuppetRow[]> {
   `);
 }
 
-/** TYPE_CHART[attackingType][defendingType] -> damage multiplier. */
-export async function fetchTypeChart(
-	db: Database,
-): Promise<Record<string, Record<string, number>>> {
-	const rows = await db.select<
-		{ attacking: string; defending: string; multiplier: number }[]
-	>('SELECT attacking, defending, multiplier FROM type_chart');
-	const chart: Record<string, Record<string, number>> = {};
-	for (const r of rows) {
-		(chart[r.attacking] ??= {})[r.defending] = r.multiplier;
-	}
-	return chart;
-}
-
 interface CalcMoveRow {
 	name: string;
 	type: string | null;
@@ -84,11 +70,7 @@ interface DexMoveRow {
 }
 
 /**
- * Move data for the engine.
- *
- * calc_moves is authoritative where it has an entry: it carries the mechanical
- * flags, and its base power is deliberately 1 rather than NULL for the
- * variable-power moves the engine computes dynamically. Dex skills fill in
+ * Move data for the engine. Dex skills fill in
  * everything else, which is how mod moves become selectable.
  *
  * Moves sourced from the dex get type/category/power only, so any special

@@ -13,6 +13,7 @@
 		BST_MAX,
 		VARIANT_LABELS,
 		statBarSegment,
+		statColorClass,
 	} from '$lib/utils/statConstants';
 	import '../../../styles/global.css';
 	import '../../../styles/puppet-detail.css';
@@ -201,7 +202,11 @@
 								<span class="stat-bar-label"
 									>{STAT_LABELS[stat]}</span
 								>
-								<span class="stat-bar-base">{base ?? '—'}</span>
+								<span
+									class="stat-bar-base {base !== null
+										? statColorClass(base)
+										: ''}">{base ?? '—'}</span
+								>
 								<div class="stat-bar-track">
 									<div
 										class="stat-bar-fill"
@@ -232,6 +237,33 @@
 						</div>
 					{/if}
 				</div>
+
+				{#if vm.matchups.length > 0}
+					<div>
+						<div class="section-title">Type Matchups</div>
+						{#each vm.matchups as group (group.multiplier)}
+							<div
+								class="matchup-row"
+								class:neutral={group.multiplier === 1}
+							>
+								<span
+									class="matchup-mult"
+									class:weak={group.multiplier > 1}
+									>{group.label}</span
+								>
+								<div class="matchup-types">
+									{#each group.types as t}
+										<span
+											class="matchup-badge"
+											style="background:{typeColor(t)}"
+											>{t}</span
+										>
+									{/each}
+								</div>
+							</div>
+						{/each}
+					</div>
+				{/if}
 
 				{#if vm.puppet.dex_entry}
 					<div>

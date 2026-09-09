@@ -202,6 +202,18 @@
 	text-align: center;
 }
 
+.stat-bar-base.stat-high {
+	color: #90ee90;
+}
+
+.stat-bar-base.stat-mid {
+	color: #f0e68c;
+}
+
+.stat-bar-base.stat-low {
+	color: #f08080;
+}
+
 .stat-bar-track {
 	height: 10px;
 	background: #1a1a1a;
@@ -243,6 +255,43 @@
 
 .drops-row strong {
 	color: #ff9ec7;
+}
+
+.matchup-row {
+	display: grid;
+	grid-template-columns: 38px 1fr;
+	align-items: start;
+	gap: 0.75rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid #1a1a1a;
+}
+
+.matchup-row:last-child {
+	border-bottom: none;
+}
+
+.matchup-mult {
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: #ccc;
+	text-align: right;
+	padding-top: 0.1rem;
+}
+
+.matchup-types {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+}
+
+.matchup-badge {
+	font-size: 0.62rem;
+	font-weight: 700;
+	padding: 0.1rem 0.4rem;
+	color: #fff;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+	letter-spacing: 0.02em;
+	white-space: nowrap;
 }
 
 .detail-section {

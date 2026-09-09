@@ -5,9 +5,9 @@ import {
 	fetchCalcMoves,
 	fetchCalcAbilities,
 	fetchCalcItems,
-	fetchTypeChart,
 	type CalcPuppetRow,
 } from '$lib/data/calcRepository';
+import { getTypeChart } from '$lib/data/typeChartRepository';
 import { getDamageResult, setTypeChart } from '$lib/calc/damage';
 import { buildPuppet, emptyBoosts, type PuppetBuild } from '$lib/calc/stats';
 import { STATS_ALL, type MoveData, type StatKey } from '$lib/calc/types';
@@ -212,7 +212,7 @@ export class CalcViewModel {
 					fetchCalcMoves(this.db),
 					fetchCalcAbilities(this.db),
 					fetchCalcItems(this.db),
-					fetchTypeChart(this.db),
+					getTypeChart(this.db),
 				]);
 			// The engine needs the chart before any calculation runs.
 			setTypeChart(typeChart);
